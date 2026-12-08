@@ -17,3 +17,12 @@ back/db.sqlite3
 
 # VS Code (opcional)
 .vscode/
+
+# Archivos de datos 
+datos.json
+datos_utf8.json
+datos_limpio.json
+respaldo.sql
+limpiar_datos.py
+anonimizar_datos.py
+staticfiles/
