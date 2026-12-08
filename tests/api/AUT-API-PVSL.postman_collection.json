@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "dd6164ff-e30a-4c98-9713-3245841cd1da",
-    "name": "AUT-API-Mari",
+    "_postman_id": "01ce3fbf-efc4-4c19-a0c0-46f12a23e78a",
+    "name": "AUT-API-PVSL",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "55172622",
-    "_collection_link": "https://go.postman.co/collection/55172622-dd6164ff-e30a-4c98-9713-3245841cd1da?source=collection_link"
+    "_exporter_id": "60407070",
+    "_collection_link": "https://go.postman.co/collection/60407070-01ce3fbf-efc4-4c19-a0c0-46f12a23e78a?source=collection_link"
   },
   "item": [
     {
@@ -18,7 +18,58 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// 1. Status code\npm.test(\"Status 201 - Registro exitoso\", function () {\n    pm.response.to.have.status(201);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"first_name\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"last_name\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"email\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"access\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"refresh\").that.is.a(\"string\");\n});\n\n// 5. Guardar tokens\nif (pm.response.code === 201) {\n    const json = pm.response.json();\n    const access = json.access;\n    const refresh = json.refresh;\n    if (access) {\n        pm.environment.set(\"accessToken\", access);\n        pm.collectionVariables.set(\"accessToken\", access);\n    }\n    if (refresh) {\n        pm.environment.set(\"refreshToken\", refresh);\n        pm.collectionVariables.set(\"refreshToken\", refresh);\n    }\n}\n\n// Negative: 400 - Cuerpo inválido\npm.test(\"400 - Cuerpo inválido\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/auth/registro/\",\n        method: \"POST\",\n        header: { \"Content-Type\": \"application/json\" },\n        body: { mode: \"raw\", raw: JSON.stringify({}) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(400);\n        done();\n    });\n});"
+                  "// 1. Status code",
+                  "pm.test(\"Status 201 - Registro exitoso\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// 2. Content-Type",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// 3. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// 4. Contract validation",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"first_name\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"last_name\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"email\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"access\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"refresh\").that.is.a(\"string\");",
+                  "});",
+                  "",
+                  "// 5. Guardar tokens",
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    const access = json.access;",
+                  "    const refresh = json.refresh;",
+                  "    if (access) {",
+                  "        pm.environment.set(\"accessToken\", access);",
+                  "        pm.collectionVariables.set(\"accessToken\", access);",
+                  "    }",
+                  "    if (refresh) {",
+                  "        pm.environment.set(\"refreshToken\", refresh);",
+                  "        pm.collectionVariables.set(\"refreshToken\", refresh);",
+                  "    }",
+                  "}",
+                  "",
+                  "// Negative: 400 - Cuerpo inválido",
+                  "pm.test(\"400 - Cuerpo inválido\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get(\"baseUrl\") + \"/auth/registro/\",",
+                  "        method: \"POST\",",
+                  "        header: { \"Content-Type\": \"application/json\" },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({}) }",
+                  "    }, function (err, res) {",
+                  "        pm.expect(res).to.have.status(400);",
+                  "        done();",
+                  "    });",
+                  "});"
                 ]
               }
             }
@@ -96,7 +147,35 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// 1. Status code\r\npm.test(\"Status 200 - Conseguir perfil exitoso\", function () {\r\n    pm.response.to.have.status(200); da\r\n});\r\n\r\n// 2. Content-Type\r\npm.test(\"Content-Type es application/json\", function () {\r\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r\n});\r\n\r\n\r\n// 3. SLA\r\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(800);\r\n});\r\n\r\n// 5. Guardar usuarioId\r\nif (pm.response.code === 200) {\r\n    const json = pm.response.json();\r\n    const usuarioId = json.id;\r\n    if (usuarioId) {\r\n        pm.environment.set(\"usuarioId\", usuarioId);\r\n        pm.collectionVariables.set(\"usuarioId\", usuarioId);\r\n    }\r\n    \r\n}\r\n\r\n\r\n"
+                  "// 1. Status code",
+                  "pm.test(\"Status 200 - Conseguir perfil exitoso\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// 2. Content-Type",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "",
+                  "// 3. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// 5. Guardar usuarioId",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    const usuarioId = json.id;",
+                  "    if (usuarioId) {",
+                  "        pm.environment.set(\"usuarioId\", usuarioId);",
+                  "        pm.collectionVariables.set(\"usuarioId\", usuarioId);",
+                  "    }",
+                  "    ",
+                  "}",
+                  "",
+                  "",
+                  ""
                 ]
               }
             }
@@ -114,15 +193,6 @@
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/auth/perfil/",
               "host": [
@@ -197,15 +267,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/categorias/",
               "host": [
@@ -434,15 +495,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/niveles/",
               "host": [
@@ -719,15 +771,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/examenes/{{examenSlug}}/",
               "host": [
@@ -844,7 +887,49 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 201 - Pregunta creada\", function () {\n    pm.response.to.have.status(201);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"texto\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"tipo\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"examen\").that.is.a(\"number\");\n});\n\n// Save preguntaId\nconst json = pm.response.json();\nif (json.id) pm.environment.set(\"preguntaId\", json.id);\n\n// Negativo: 401 - sin token\npm.test(\"401 - Sin token de autenticación\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/preguntas/\",\n        method: \"POST\",\n        header: { \"Content-Type\": \"application/json\" },\n        body: { mode: \"raw\", raw: JSON.stringify({ texto: \"Test\", tipo: \"opcion_multiple\", examen: 1 }) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(401);\n        done();\n    });\n});\n\n"
+                  "",
+                  "// 1. Status code",
+                  "pm.test(\"Status 201 - Pregunta creada\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// 2. Content-Type",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// 3. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// 4. Contract validation",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"enunciado\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"tipo\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"examen\").that.is.a(\"number\");",
+                  "});",
+                  "",
+                  "// Save preguntaId",
+                  "const json = pm.response.json();",
+                  "if (json.id) pm.environment.set(\"preguntaId\", json.id);",
+                  "",
+                  "// Negativo: 401 - sin token",
+                  "pm.test(\"401 - Sin token de autenticación\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get(\"baseUrl\") + \"/preguntas/\",",
+                  "        method: \"POST\",",
+                  "        header: { \"Content-Type\": \"application/json\" },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({ texto: \"Test\", tipo: \"opcion_multiple\", examen: 1 }) }",
+                  "    }, function (err, res) {",
+                  "        pm.expect(res).to.have.status(401);",
+                  "        done();",
+                  "    });",
+                  "});",
+                  "",
+                  ""
                 ]
               }
             }
@@ -900,15 +985,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/preguntas/?examen_id={{examenId}}",
               "host": [
@@ -936,7 +1012,46 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 200 - Pregunta modificada\", function () {\n    pm.response.to.have.status(200);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"texto\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"tipo\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"examen\").that.is.a(\"number\");\n});\n\n// Negativo: 401 - sin token\npm.test(\"401 - Sin token de autenticación\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/preguntas/\" + pm.environment.get(\"preguntaId\") + \"/\",\n        method: \"PATCH\",\n        header: { \"Content-Type\": \"application/json\" },\n        body: { mode: \"raw\", raw: JSON.stringify({ texto: \"Test\" }) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(401);\n        done();\n    });\n});\n\n\n"
+                  "",
+                  "// 1. Status code",
+                  "pm.test(\"Status 200 - Pregunta modificada\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// 2. Content-Type",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// 3. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// 4. Contract validation",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"enunciado\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"tipo\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"examen\").that.is.a(\"number\");",
+                  "});",
+                  "",
+                  "// Negativo: 401 - sin token",
+                  "pm.test(\"401 - Sin token de autenticación\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get(\"baseUrl\") + \"/preguntas/\" + pm.environment.get(\"preguntaId\") + \"/\",",
+                  "        method: \"PATCH\",",
+                  "        header: { \"Content-Type\": \"application/json\" },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({ texto: \"Test\" }) }",
+                  "    }, function (err, res) {",
+                  "        pm.expect(res).to.have.status(401);",
+                  "        done();",
+                  "    });",
+                  "});",
+                  "",
+                  "",
+                  ""
                 ]
               }
             }
@@ -1039,7 +1154,49 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 201 - Opción creada\", function () {\n    pm.response.to.have.status(201);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"texto\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"es_correcta\").that.is.a(\"boolean\");\n    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");\n});\n\n// Guardar opcionId\nconst json = pm.response.json();\nif (json.id) pm.environment.set(\"opcionId\", json.id);\n\n\n// Negativo: 400 - cuerpo inválido\npm.test(\"400 - Cuerpo inválido\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/opciones/\",\n        method: \"POST\",\n        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.environment.get(\"accessToken\") },\n        body: { mode: \"raw\", raw: JSON.stringify({}) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(400);\n        done();\n    });\n});\n"
+                  "",
+                  "// 1. Status code",
+                  "pm.test(\"Status 201 - Opción creada\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "// 2. Content-Type",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// 3. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// 4. Contract validation",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"texto_opcion\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"es_correcta\").that.is.a(\"boolean\");",
+                  "    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");",
+                  "});",
+                  "",
+                  "// Guardar opcionId",
+                  "const json = pm.response.json();",
+                  "if (json.id) pm.environment.set(\"opcionId\", json.id);",
+                  "",
+                  "",
+                  "// Negativo: 400 - cuerpo inválido",
+                  "pm.test(\"400 - Cuerpo inválido\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get(\"baseUrl\") + \"/opciones/\",",
+                  "        method: \"POST\",",
+                  "        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.environment.get(\"accessToken\") },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({}) }",
+                  "    }, function (err, res) {",
+                  "        pm.expect(res).to.have.status(400);",
+                  "        done();",
+                  "    });",
+                  "});",
+                  ""
                 ]
               }
             }
@@ -1095,15 +1252,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "{{baseUrl}}/opciones/?pregunta_id={{preguntaId}}",
               "host": [
@@ -1131,7 +1279,45 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 200 - Opción modificada\", function () {\n    pm.response.to.have.status(200);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"texto\").that.is.a(\"string\");\n    pm.expect(json).to.have.property(\"es_correcta\").that.is.a(\"boolean\");\n    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");\n});\n\n\n// Negativo: 404 - ID inexistente\npm.test(\"404 - Opción no encontrada\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/opciones/999999/\",\n        method: \"PATCH\",\n        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.environment.get(\"accessToken\") },\n        body: { mode: \"raw\", raw: JSON.stringify({ texto: \"Test\" }) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(404);\n        done();\n    });\n});\n"
+                  "",
+                  "// 1. Status code",
+                  "pm.test(\"Status 200 - Opción modificada\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// 2. Content-Type",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// 3. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// 4. Contract validation",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"texto_opcion\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"es_correcta\").that.is.a(\"boolean\");",
+                  "    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");",
+                  "});",
+                  "",
+                  "",
+                  "// Negativo: 404 - ID inexistente",
+                  "pm.test(\"404 - Opción no encontrada\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get(\"baseUrl\") + \"/opciones/999999/\",",
+                  "        method: \"PATCH\",",
+                  "        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.environment.get(\"accessToken\") },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({ texto: \"Test\" }) }",
+                  "    }, function (err, res) {",
+                  "        pm.expect(res).to.have.status(404);",
+                  "        done();",
+                  "    });",
+                  "});",
+                  ""
                 ]
               }
             }
@@ -1330,7 +1516,53 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// 1. Status code\npm.test(\"Status 200 - Intento modificado\", function () {\n    pm.response.to.have.status(200);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"examen\").that.is.a(\"number\");\n});\n\n// Negativo: 401 - sin token\npm.test(\"401 - Sin token de autenticación\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/intentos/\" + pm.environment.get(\"intentoId\") + \"/\",\n        method: \"PATCH\",\n        header: { \"Content-Type\": \"application/json\" },\n        body: { mode: \"raw\", raw: JSON.stringify({ examen: 1 }) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(401);\n        done();\n    });\n});\n\n\n"
+                  "// 1. Status code",
+                  "pm.test(\"Status 200 - Intento modificado\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "// 2. Content-Type",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "// 3. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// 4. Contract validation",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"examen\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"examen_slug\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"examen_titulo\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"fecha_inicio\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"fecha_fin\").that.is.a(\"string\");",
+                  "    pm.expect(json).to.have.property(\"resultado\");",
+                  "    pm.expect(json.id).to.eql(Number(pm.variables.get(\"intentoId\")));",
+                  "});",
+                  "",
+                  "// Negativo: sin token no se puede modificar el intento de otro usuario.",
+                  "// IntentoExamenViewSet usa AllowAny y a los anónimos solo les muestra intentos sin usuario,",
+                  "// así que el intento del alumno \"no existe\" para ellos: devuelve 404, no 401.",
+                  "pm.test(\"404 - Sin token no puede modificar el intento de otro usuario\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/intentos/\" + pm.variables.get(\"intentoId\") + \"/\",",
+                  "        method: \"PATCH\",",
+                  "        header: { \"Content-Type\": \"application/json\" },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({}) }",
+                  "    }, function (err, res) {",
+                  "        try {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res).to.have.status(404);",
+                  "            done();",
+                  "        } catch (e) {",
+                  "            done(e);",
+                  "        }",
+                  "    });",
+                  "});"
                 ]
               }
             }
@@ -1350,7 +1582,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"fecha_fin\": \"2026-10-14T22:48:00Z\",\r\n  \"resultado\": \"5.00\"\r\n}",
+              "raw": "{\r\n  \"fecha_fin\": \"{{$isoTimestamp}}\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1379,7 +1611,37 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 204 - Intento eliminado\", function () {\n    pm.response.to.have.status(204);\n});\n\n// 2. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// Negativo: 401 - sin token\npm.test(\"401 - Sin token de autenticación\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/intentos/\" + pm.environment.get(\"intentoId\") + \"/\",\n        method: \"DELETE\",\n        header: { \"Content-Type\": \"application/json\" }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(401);\n        done();\n    });\n});\n\n\n"
+                  "// 1. Status code",
+                  "pm.test(\"Status 204 - Intento eliminado\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "// 2. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// Negativo: sin token no se puede borrar el intento de otro usuario.",
+                  "// IntentoExamenViewSet usa AllowAny y a los anónimos solo les muestra intentos sin usuario,",
+                  "// así que el intento del alumno \"no existe\" para ellos: devuelve 404, no 401.",
+                  "pm.test(\"404 - Sin token no puede borrar el intento de otro usuario\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/intentos/\" + pm.variables.get(\"intentoId\") + \"/\",",
+                  "        method: \"DELETE\",",
+                  "        header: { \"Content-Type\": \"application/json\" }",
+                  "    }, function (err, res) {",
+                  "        try {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res).to.have.status(404);",
+                  "            done();",
+                  "        } catch (e) {",
+                  "            done(e);",
+                  "        }",
+                  "    });",
+                  "});",
+                  "",
+                  "",
+                  ""
                 ]
               }
             }
@@ -1433,7 +1695,35 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "// 1. Status code\r\npm.test(\"El recurso se creó correctamente\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\n// 2. Content-Type\r\npm.test(\"Content-Type es application/json\", function () {\r\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r\n});\r\n\r\n// 3. SLA\r\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\r\n    pm.expect(pm.response.responseTime).to.be.below(800);\r\n});\r\n\r\n// 4. Contract validation\r\npm.test(\"Contrato: campos y tipos correctos\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");\r\n    pm.expect(json).to.have.property(\"intento\").that.is.a(\"number\");\r\n    pm.expect(json).to.have.property(\"opcion_seleccionada\").that.is.a(\"number\");\r\n    pm.expect(json).to.have.property(\"respuesta_texto\").that.is.a(\"string\");\r\n});\r\n\r\n\r\n// Guardar respuestaId\r\nif (pm.response.code === 201) {\r\n    const recurso = pm.response.json();\r\n    pm.collectionVariables.set(\"respuestaId\", recurso.id);\r\n    pm.environment.set(\"respuestaId\", recurso.id);\r\n}\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+                  "pm.test(\"Status 201 - Respuesta de texto creada\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"intento\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"opcion_seleccionada\").that.is.null;",
+                  "    pm.expect(json).to.have.property(\"respuesta_texto\").that.is.a(\"string\");",
+                  "    pm.expect(json.intento).to.eql(Number(pm.variables.get(\"intentoId\")));",
+                  "    pm.expect(json.pregunta).to.eql(Number(pm.variables.get(\"preguntaId\")));",
+                  "});",
+                  "",
+                  "// Guardar respuestaId",
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    pm.environment.set(\"respuestaId\", json.id);",
+                  "    pm.collectionVariables.set(\"respuestaId\", json.id);",
+                  "}"
                 ]
               }
             }
@@ -1481,7 +1771,51 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 201 - Respuesta creada\", function () {\n    pm.response.to.have.status(201);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"intento\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"opcion_seleccionada\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"respuesta_texto\").that.is.null;\n});\n\n\n// Negativo: 400 - cuerpo inválido\npm.test(\"400 - Cuerpo inválido\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/respuestas/\",\n        method: \"POST\",\n        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.environment.get(\"accessToken\") },\n        body: { mode: \"raw\", raw: JSON.stringify({}) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(400);\n        done();\n    });\n});\n"
+                  "pm.test(\"Status 201 - Respuesta de opción creada\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"intento\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"opcion_seleccionada\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"respuesta_texto\").that.is.null;",
+                  "    pm.expect(json.opcion_seleccionada).to.eql(Number(pm.variables.get(\"opcionId\")));",
+                  "});",
+                  "",
+                  "// Guardar respuestaId",
+                  "if (pm.response.code === 201) {",
+                  "    const json = pm.response.json();",
+                  "    pm.environment.set(\"respuestaId\", json.id);",
+                  "    pm.collectionVariables.set(\"respuestaId\", json.id);",
+                  "}",
+                  "",
+                  "pm.test(\"400 - Cuerpo inválido\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/respuestas/\",",
+                  "        method: \"POST\",",
+                  "        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.variables.get(\"accessToken\") },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({}) }",
+                  "    }, function (err, res) {",
+                  "        try {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res).to.have.status(400);",
+                  "            done();",
+                  "        } catch (e) {",
+                  "            done(e);",
+                  "        }",
+                  "    });",
+                  "});"
                 ]
               }
             }
@@ -1529,7 +1863,43 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 200 - Respuesta modificada\", function () {\n    pm.response.to.have.status(200);\n});\n\n// 2. Content-Type\npm.test(\"Content-Type es application/json\", function () {\n    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\n});\n\n// 3. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// 4. Contract validation\npm.test(\"Contrato: campos y tipos correctos\", function () {\n    const json = pm.response.json();\n    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"intento\").that.is.a(\"number\");\n    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");\n});\n\n\n// Negativo: 404 - ID inexistente\npm.test(\"404 - Respuesta no encontrada\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/respuesta/999999/\",\n        method: \"PATCH\",\n        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.environment.get(\"accessToken\") },\n        body: { mode: \"raw\", raw: JSON.stringify({ opcion_seleccionada: 1 }) }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(404);\n        done();\n    });\n});\n"
+                  "pm.test(\"Status 200 - Respuesta modificada\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Content-Type es application/json\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+                  "});",
+                  "",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "pm.test(\"Contrato: campos y tipos correctos\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property(\"id\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"intento\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"pregunta\").that.is.a(\"number\");",
+                  "    pm.expect(json).to.have.property(\"opcion_seleccionada\").that.is.null;",
+                  "    pm.expect(json.respuesta_texto).to.eql(\"Esto es una respuesta modificada\");",
+                  "});",
+                  "",
+                  "pm.test(\"404 - Respuesta no encontrada\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/respuestas/999999/\",",
+                  "        method: \"PATCH\",",
+                  "        header: { \"Content-Type\": \"application/json\", \"Authorization\": \"Bearer \" + pm.variables.get(\"adminAccessToken\") },",
+                  "        body: { mode: \"raw\", raw: JSON.stringify({ opcion_seleccionada: null }) }",
+                  "    }, function (err, res) {",
+                  "        try {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res).to.have.status(404);",
+                  "            done();",
+                  "        } catch (e) {",
+                  "            done(e);",
+                  "        }",
+                  "    });",
+                  "});"
                 ]
               }
             }
@@ -1540,7 +1910,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{accessToken}}",
+                  "value": "{{adminAccessToken}}",
                   "type": "string"
                 }
               ]
@@ -1578,7 +1948,29 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 204 - Respuesta eliminada\", function () {\n    pm.response.to.have.status(204);\n});\n\n// 2. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// Negativo: 401 - sin token\npm.test(\"401 - Sin token de autenticación\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/respuestas/\" + pm.environment.get(\"respuestaId\") + \"/\",\n        method: \"DELETE\",\n        header: { \"Content-Type\": \"application/json\" }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(401);\n        done();\n    });\n});\n\n"
+                  "pm.test(\"Status 204 - Respuesta eliminada\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "pm.test(\"401 - Sin token de autenticación\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.variables.get(\"baseUrl\") + \"/respuestas/\" + pm.variables.get(\"respuestaId\") + \"/\",",
+                  "        method: \"DELETE\",",
+                  "        header: { \"Content-Type\": \"application/json\" }",
+                  "    }, function (err, res) {",
+                  "        try {",
+                  "            pm.expect(err).to.be.null;",
+                  "            pm.expect(res).to.have.status(401);",
+                  "            done();",
+                  "        } catch (e) {",
+                  "            done(e);",
+                  "        }",
+                  "    });",
+                  "});"
                 ]
               }
             }
@@ -1589,7 +1981,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{accessToken}}",
+                  "value": "{{adminAccessToken}}",
                   "type": "string"
                 }
               ]
@@ -1681,7 +2073,30 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "\n// 1. Status code\npm.test(\"Status 204 - Usuario eliminado\", function () {\n    pm.response.to.have.status(204);\n});\n\n// 2. SLA\npm.test(\"Tiempo de respuesta menor a 800ms\", function () {\n    pm.expect(pm.response.responseTime).to.be.below(800);\n});\n\n// Negativo: 401 - sin token\npm.test(\"401 - Sin token de autenticación\", function (done) {\n    pm.sendRequest({\n        url: pm.environment.get(\"baseUrl\") + \"/usuarios/\" + pm.environment.get(\"usuarioId\") + \"/\",\n        method: \"DELETE\",\n        header: { \"Content-Type\": \"application/json\" }\n    }, function (err, res) {\n        pm.expect(res).to.have.status(401);\n        done();\n    });\n});\n\n"
+                  "",
+                  "// 1. Status code",
+                  "pm.test(\"Status 204 - Usuario eliminado\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "// 2. SLA",
+                  "pm.test(\"Tiempo de respuesta menor a 800ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(800);",
+                  "});",
+                  "",
+                  "// Negativo: 401 - sin token",
+                  "pm.test(\"401 - Sin token de autenticación\", function (done) {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get(\"baseUrl\") + \"/usuarios/\" + pm.environment.get(\"usuarioId\") + \"/\",",
+                  "        method: \"DELETE\",",
+                  "        header: { \"Content-Type\": \"application/json\" }",
+                  "    }, function (err, res) {",
+                  "        pm.expect(res).to.have.status(401);",
+                  "        done();",
+                  "    });",
+                  "});",
+                  "",
+                  ""
                 ]
               }
             }
@@ -1692,7 +2107,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{accessToken}}",
+                  "value": "{{adminAccessToken}}",
                   "type": "string"
                 }
               ]
@@ -1727,6 +2142,88 @@
     {
       "name": "10 - AUT-API-SolicitudesProfesor",
       "item": []
+    },
+    {
+      "name": "Renovar Token",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Renueva solos los tokens vencidos (el access token dura 4 h) para poder correr una carpeta suelta.",
+              "// - adminAccessToken: si falta o venció, vuelve a iniciar sesión como admin.",
+              "// - accessToken (alumno): si venció, lo renueva con el refreshToken.",
+              "//   Si el alumno ya no existe (lo borra la carpeta 11), hay que correr la colección completa desde \"Registro\".",
+              "function venceEn(token) {",
+              "    try {",
+              "        const b64 = token.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\");",
+              "        return JSON.parse(atob(b64)).exp * 1000;",
+              "    } catch (e) {",
+              "        return 0;",
+              "    }",
+              "}",
+              "function vencido(token) {",
+              "    return !token || venceEn(token) < Date.now() + 60 * 1000;",
+              "}",
+              "function guardar(nombre, valor) {",
+              "    pm.environment.set(nombre, valor);",
+              "    pm.collectionVariables.set(nombre, valor);",
+              "}",
+              "",
+              "const baseUrl = pm.variables.get(\"baseUrl\");",
+              "const json = { \"Content-Type\": \"application/json\" };",
+              "",
+              "if (vencido(pm.variables.get(\"adminAccessToken\"))) {",
+              "    pm.sendRequest({",
+              "        url: baseUrl + \"/auth/login/\",",
+              "        method: \"POST\",",
+              "        header: json,",
+              "        body: { mode: \"raw\", raw: JSON.stringify({ email: \"testace@gmail.com\", password_hash: \"testace1234\" }) }",
+              "    }, function (err, res) {",
+              "        if (!err && res.code === 200) {",
+              "            guardar(\"adminAccessToken\", res.json().access);",
+              "        }",
+              "    });",
+              "}",
+              "",
+              "const refresh = pm.variables.get(\"refreshToken\");",
+              "if (pm.variables.get(\"accessToken\") && vencido(pm.variables.get(\"accessToken\")) && refresh) {",
+              "    pm.sendRequest({",
+              "        url: baseUrl + \"/auth/refresh/\",",
+              "        method: \"POST\",",
+              "        header: json,",
+              "        body: { mode: \"raw\", raw: JSON.stringify({ refresh: refresh }) }",
+              "    }, function (err, res) {",
+              "        if (!err && res.code === 200) {",
+              "            guardar(\"accessToken\", res.json().access);",
+              "        }",
+              "    });",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}",
+          "host": [
+            "{{baseUrl}}"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [
