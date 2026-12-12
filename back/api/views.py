@@ -39,13 +39,9 @@ from .serializers import (
 
 import logging
 
-logger = logging.getLogger("api")
+from .auditoria import registrar, email_hash, AuditarAccionesAdministrativasMixin
 
-
-def _ip_origen(request):
-    return request.META.get("REMOTE_ADDR", "desconocida")
-
-class ExamenViewSet(viewsets.ModelViewSet):
+class ExamenViewSet(AuditarAccionesAdministrativasMixin, viewsets.ModelViewSet):
     queryset = Examen.objects.all()
     serializer_class = ExamenSerializer
     lookup_field = 'slug'
@@ -85,12 +81,12 @@ class ExamenViewSet(viewsets.ModelViewSet):
     
     
 
-class CategoriaViewSet(viewsets.ModelViewSet):
+class CategoriaViewSet(AuditarAccionesAdministrativasMixin, viewsets.ModelViewSet):
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
     permission_classes = [SiNoEsAdminSoloLectura]
     
-class NivelViewSet(viewsets.ModelViewSet):
+class NivelViewSet(AuditarAccionesAdministrativasMixin, viewsets.ModelViewSet):
     queryset = Nivel.objects.all()
     serializer_class = NivelSerializer
     permission_classes = [SiNoEsAdminSoloLectura]
@@ -107,6 +103,46 @@ class UsuarioViewSet(viewsets.ModelViewSet):
         if es_administrador:
             return Usuario.objects.all()
         return Usuario.objects.filter(pk=usuario.pk)
+
+    def perform_create(self, serializer):
+        usuario = serializer.save()
+        registrar(self.request, "crear_usuario", "exito",
+                  recurso="usuario", recurso_id=usuario.pk,
+                  nivel=logging.WARNING, rol_asignado=usuario.rol)
+
+    def perform_update(self, serializer):
+        rol_anterior = serializer.instance.rol
+        activo_anterior = serializer.instance.is_active
+        campos = sorted(serializer.validated_data.keys())
+
+        usuario = serializer.save()
+
+        if usuario.pk != self.request.user.pk:
+            registrar(self.request, "modificar_usuario", "exito",
+                      recurso="usuario", recurso_id=usuario.pk,
+                      nivel=logging.WARNING, campos=",".join(campos))
+        if usuario.rol != rol_anterior:
+            registrar(self.request, "cambio_rol", "exito",
+                      recurso="usuario", recurso_id=usuario.pk,
+                      nivel=logging.WARNING,
+                      rol_anterior=rol_anterior, rol_nuevo=usuario.rol)
+        if usuario.is_active != activo_anterior:
+            registrar(self.request, "cambio_estado_cuenta", "exito",
+                      recurso="usuario", recurso_id=usuario.pk,
+                      nivel=logging.WARNING,
+                      activo_anterior=activo_anterior, activo_nuevo=usuario.is_active)
+        if "password" in campos:
+            # Solo se deja constancia del cambio, nunca del valor.
+            registrar(self.request, "cambio_password", "exito",
+                      recurso="usuario", recurso_id=usuario.pk,
+                      nivel=logging.WARNING)
+
+    def perform_destroy(self, instance):
+        usuario_id = instance.pk
+        instance.delete()
+        registrar(self.request, "eliminar_usuario", "exito",
+                  recurso="usuario", recurso_id=usuario_id,
+                  nivel=logging.WARNING)
 
 
 
@@ -138,20 +174,36 @@ class SolicitudProfesorViewSet(viewsets.ModelViewSet):
     
     def perform_create(self, serializer):
         # El estado inicial lo fija el servidor: el usuario no puede autoaprobarse
-        serializer.save(usuario=self.request.user, estado='pendiente')
+        solicitud = serializer.save(usuario=self.request.user, estado='pendiente')
+        registrar(self.request, "crear_solicitud_profesor", "exito",
+                  recurso="solicitud_profesor", recurso_id=solicitud.pk)
     
     # Si el admin aprueba la solicitud, el rol del usuario se modifica para ser profesor
     def update(self, request, *args, **kwargs):
         solicitud = self.get_object()
+        estado_anterior = solicitud.estado
 
         serializer = self.get_serializer(solicitud, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
         solicitud_actualizada = serializer.save()
         
+        if solicitud_actualizada.estado != estado_anterior:
+            registrar(request, "revisar_solicitud_profesor", "exito",
+                      recurso="solicitud_profesor", recurso_id=solicitud.pk,
+                      nivel=logging.WARNING,
+                      estado_anterior=estado_anterior,
+                      estado_nuevo=solicitud_actualizada.estado)
+
         if solicitud_actualizada.estado == 'aprobada':
             usuario = solicitud_actualizada.usuario
+            rol_anterior = usuario.rol
             usuario.rol = 'profesor'
             usuario.save()
+            if rol_anterior != 'profesor':
+                registrar(request, "cambio_rol", "exito",
+                          recurso="usuario", recurso_id=usuario.pk,
+                          nivel=logging.WARNING, origen="solicitud_aprobada",
+                          rol_anterior=rol_anterior, rol_nuevo='profesor')
         return Response(serializer.data, status=status.HTTP_200_OK)
         
     
@@ -159,12 +211,22 @@ class SolicitudProfesorViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'])
     def aprobar(self, request, pk=None):
         solicitud = self.get_object()
+        estado_anterior = solicitud.estado
         solicitud.estado = 'aprobada'
         solicitud.fecha_revision = timezone.now()
         solicitud.save()
         usuario = solicitud.usuario
+        rol_anterior = usuario.rol
         usuario.rol = 'profesor'
         usuario.save()
+        registrar(request, "revisar_solicitud_profesor", "exito",
+                  recurso="solicitud_profesor", recurso_id=solicitud.pk,
+                  nivel=logging.WARNING,
+                  estado_anterior=estado_anterior, estado_nuevo='aprobada')
+        registrar(request, "cambio_rol", "exito",
+                  recurso="usuario", recurso_id=usuario.pk,
+                  nivel=logging.WARNING, origen="solicitud_aprobada",
+                  rol_anterior=rol_anterior, rol_nuevo='profesor')
 
         return Response({
             "mensaje": "Solicitud aprobada"
@@ -172,9 +234,14 @@ class SolicitudProfesorViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'])
     def rechazar(self, request, pk=None):
         solicitud = self.get_object()
+        estado_anterior = solicitud.estado
         solicitud.estado = 'rechazada'
         solicitud.fecha_revision = timezone.now()
         solicitud.save()
+        registrar(request, "revisar_solicitud_profesor", "exito",
+                  recurso="solicitud_profesor", recurso_id=solicitud.pk,
+                  nivel=logging.WARNING,
+                  estado_anterior=estado_anterior, estado_nuevo='rechazada')
         return Response({
             "mensaje": "Solicitud rechazada"
         })
@@ -385,6 +452,8 @@ class RegistroView(generics.CreateAPIView):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        registrar(request, "registro_usuario", "exito",
+                  recurso="usuario", recurso_id=user.pk, actor=user)
         refresh = RefreshToken.for_user(user)
         return Response({
             "mensaje": "Usuario creado correctamente.",
@@ -407,10 +476,10 @@ class LoginView(APIView):
     def post(self, request):
         email    = request.data.get('email', '').strip()
         password = request.data.get('password_hash', '').strip()
-        ip = _ip_origen(request)
 
         if not email or not password:
-            logger.warning("login_fallido motivo=campos_vacios ip=%s", ip)
+            registrar(request, "login", "fallido", recurso="sesion",
+                      nivel=logging.WARNING, motivo="campos_vacios")
             return Response(
                 {"error": "Email y contraseña son obligatorios."},
                 status=status.HTTP_400_BAD_REQUEST
@@ -419,31 +488,36 @@ class LoginView(APIView):
         try:
             user = Usuario.objects.get(email=email)
         except Usuario.DoesNotExist:
-            logger.warning("login_fallido motivo=email_inexistente email=%r ip=%s",
-                           email[:100], ip)
+            # Se guarda un hash del email, no el email (puede ser un dato
+            # privado o una contraseña escrita en el campo equivocado).
+            registrar(request, "login", "fallido", recurso="sesion",
+                      nivel=logging.WARNING, motivo="email_inexistente",
+                      email_hash=email_hash(email))
             return Response(
                 {"error": "Email o contraseña incorrectos."},
                 status=status.HTTP_401_UNAUTHORIZED
             )
 
         if not user.check_password(password):
-            logger.warning("login_fallido motivo=password_incorrecta usuario_id=%s ip=%s",
-                           user.id, ip)
+            registrar(request, "login", "fallido", recurso="usuario",
+                      recurso_id=user.pk, nivel=logging.WARNING,
+                      actor=user, motivo="password_incorrecta")
             return Response(
                 {"error": "Email o contraseña incorrectos."},
                 status=status.HTTP_401_UNAUTHORIZED
             )
 
         if not user.is_active:
-            logger.warning("login_fallido motivo=cuenta_desactivada usuario_id=%s ip=%s",
-                           user.id, ip)
+            registrar(request, "login", "fallido", recurso="usuario",
+                      recurso_id=user.pk, nivel=logging.WARNING,
+                      actor=user, motivo="cuenta_desactivada")
             return Response(
                 {"error": "Esta cuenta está desactivada."},
                 status=status.HTTP_401_UNAUTHORIZED
             )
 
-        logger.info("login_exitoso usuario_id=%s rol=%s ip=%s",
-                    user.id, user.rol, ip)
+        registrar(request, "login", "exito", recurso="usuario",
+                  recurso_id=user.pk, actor=user)
 
         refresh = RefreshToken.for_user(user)
         return Response({
@@ -480,5 +554,8 @@ class PerfilView(APIView):
         return Response(PerfilSerializer(user).data)
 
     def delete(self, request):
+        registrar(request, "eliminar_cuenta_propia", "exito",
+                  recurso="usuario", recurso_id=request.user.pk,
+                  nivel=logging.WARNING)
         request.user.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

@@ -26,3 +26,6 @@ respaldo.sql
 limpiar_datos.py
 anonimizar_datos.py
 staticfiles/
+# Logs de seguridad y auditoría
+back/logs/
+*.log
