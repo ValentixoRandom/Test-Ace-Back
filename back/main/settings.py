@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv("MY_SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['pvsl1.pythonanywhere.com']
 
 INTERNAL_IPS = [
     '127.0.0.1',
@@ -121,7 +121,7 @@ USE_TZ = True
 
 
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 # Sacar si se vuelve a MySQL
 
