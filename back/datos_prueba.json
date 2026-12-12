@@ -1,1257 +1,894 @@
 [
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": true,
-      "username": "administrador1",
-      "first_name": "Usuario",
-      "last_name": "Administrador 1",
-      "email": "administrador1@testace.com",
-      "is_staff": true,
-      "is_active": true,
-      "date_joined": "2026-10-12T22:23:15Z",
-      "rol": "administrador",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-12T22:23:16.147Z",
-      "fecha_modificacion": "2026-10-14T01:55:21.617Z",
-      "groups": [],
-      "user_permissions": [
-        [
-          "add_logentry",
-          "admin",
-          "logentry"
-        ],
-        [
-          "change_logentry",
-          "admin",
-          "logentry"
-        ],
-        [
-          "delete_logentry",
-          "admin",
-          "logentry"
-        ],
-        [
-          "view_logentry",
-          "admin",
-          "logentry"
-        ],
-        [
-          "add_categoria",
-          "api",
-          "categoria"
-        ],
-        [
-          "change_categoria",
-          "api",
-          "categoria"
-        ],
-        [
-          "delete_categoria",
-          "api",
-          "categoria"
-        ],
-        [
-          "view_categoria",
-          "api",
-          "categoria"
-        ],
-        [
-          "add_examen",
-          "api",
-          "examen"
-        ],
-        [
-          "change_examen",
-          "api",
-          "examen"
-        ],
-        [
-          "delete_examen",
-          "api",
-          "examen"
-        ],
-        [
-          "view_examen",
-          "api",
-          "examen"
-        ],
-        [
-          "add_intentoexamen",
-          "api",
-          "intentoexamen"
-        ],
-        [
-          "change_intentoexamen",
-          "api",
-          "intentoexamen"
-        ],
-        [
-          "delete_intentoexamen",
-          "api",
-          "intentoexamen"
-        ],
-        [
-          "view_intentoexamen",
-          "api",
-          "intentoexamen"
-        ],
-        [
-          "add_nivel",
-          "api",
-          "nivel"
-        ],
-        [
-          "change_nivel",
-          "api",
-          "nivel"
-        ],
-        [
-          "delete_nivel",
-          "api",
-          "nivel"
-        ],
-        [
-          "view_nivel",
-          "api",
-          "nivel"
-        ],
-        [
-          "add_opcion",
-          "api",
-          "opcion"
-        ],
-        [
-          "change_opcion",
-          "api",
-          "opcion"
-        ],
-        [
-          "delete_opcion",
-          "api",
-          "opcion"
-        ],
-        [
-          "view_opcion",
-          "api",
-          "opcion"
-        ],
-        [
-          "add_pregunta",
-          "api",
-          "pregunta"
-        ],
-        [
-          "change_pregunta",
-          "api",
-          "pregunta"
-        ],
-        [
-          "delete_pregunta",
-          "api",
-          "pregunta"
-        ],
-        [
-          "view_pregunta",
-          "api",
-          "pregunta"
-        ],
-        [
-          "add_respuestausuario",
-          "api",
-          "respuestausuario"
-        ],
-        [
-          "change_respuestausuario",
-          "api",
-          "respuestausuario"
-        ],
-        [
-          "delete_respuestausuario",
-          "api",
-          "respuestausuario"
-        ],
-        [
-          "view_respuestausuario",
-          "api",
-          "respuestausuario"
-        ],
-        [
-          "add_solicitudprofesor",
-          "api",
-          "solicitudprofesor"
-        ],
-        [
-          "change_solicitudprofesor",
-          "api",
-          "solicitudprofesor"
-        ],
-        [
-          "delete_solicitudprofesor",
-          "api",
-          "solicitudprofesor"
-        ],
-        [
-          "view_solicitudprofesor",
-          "api",
-          "solicitudprofesor"
-        ],
-        [
-          "add_usuario",
-          "api",
-          "usuario"
-        ],
-        [
-          "change_usuario",
-          "api",
-          "usuario"
-        ],
-        [
-          "delete_usuario",
-          "api",
-          "usuario"
-        ],
-        [
-          "view_usuario",
-          "api",
-          "usuario"
-        ],
-        [
-          "add_group",
-          "auth",
-          "group"
-        ],
-        [
-          "change_group",
-          "auth",
-          "group"
-        ],
-        [
-          "delete_group",
-          "auth",
-          "group"
-        ],
-        [
-          "view_group",
-          "auth",
-          "group"
-        ],
-        [
-          "add_permission",
-          "auth",
-          "permission"
-        ],
-        [
-          "change_permission",
-          "auth",
-          "permission"
-        ],
-        [
-          "delete_permission",
-          "auth",
-          "permission"
-        ],
-        [
-          "view_permission",
-          "auth",
-          "permission"
-        ],
-        [
-          "add_contenttype",
-          "contenttypes",
-          "contenttype"
-        ],
-        [
-          "change_contenttype",
-          "contenttypes",
-          "contenttype"
-        ],
-        [
-          "delete_contenttype",
-          "contenttypes",
-          "contenttype"
-        ],
-        [
-          "view_contenttype",
-          "contenttypes",
-          "contenttype"
-        ],
-        [
-          "add_session",
-          "sessions",
-          "session"
-        ],
-        [
-          "change_session",
-          "sessions",
-          "session"
-        ],
-        [
-          "delete_session",
-          "sessions",
-          "session"
-        ],
-        [
-          "view_session",
-          "sessions",
-          "session"
-        ]
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": "2026-12-12T06:15:03.036Z",
+    "is_superuser": true,
+    "username": "administrador1",
+    "first_name": "Usuario",
+    "last_name": "Administrador 1",
+    "email": "administrador1@testace.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-12T22:23:15Z",
+    "rol": "administrador",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-12T22:23:16.147Z",
+    "fecha_modificacion": "2026-10-14T01:55:21.617Z",
+    "groups": [],
+    "user_permissions": [
+      [
+        "add_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "change_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "delete_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "view_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "add_categoria",
+        "api",
+        "categoria"
+      ],
+      [
+        "change_categoria",
+        "api",
+        "categoria"
+      ],
+      [
+        "delete_categoria",
+        "api",
+        "categoria"
+      ],
+      [
+        "view_categoria",
+        "api",
+        "categoria"
+      ],
+      [
+        "add_examen",
+        "api",
+        "examen"
+      ],
+      [
+        "change_examen",
+        "api",
+        "examen"
+      ],
+      [
+        "delete_examen",
+        "api",
+        "examen"
+      ],
+      [
+        "view_examen",
+        "api",
+        "examen"
+      ],
+      [
+        "add_intentoexamen",
+        "api",
+        "intentoexamen"
+      ],
+      [
+        "change_intentoexamen",
+        "api",
+        "intentoexamen"
+      ],
+      [
+        "delete_intentoexamen",
+        "api",
+        "intentoexamen"
+      ],
+      [
+        "view_intentoexamen",
+        "api",
+        "intentoexamen"
+      ],
+      [
+        "add_nivel",
+        "api",
+        "nivel"
+      ],
+      [
+        "change_nivel",
+        "api",
+        "nivel"
+      ],
+      [
+        "delete_nivel",
+        "api",
+        "nivel"
+      ],
+      [
+        "view_nivel",
+        "api",
+        "nivel"
+      ],
+      [
+        "add_opcion",
+        "api",
+        "opcion"
+      ],
+      [
+        "change_opcion",
+        "api",
+        "opcion"
+      ],
+      [
+        "delete_opcion",
+        "api",
+        "opcion"
+      ],
+      [
+        "view_opcion",
+        "api",
+        "opcion"
+      ],
+      [
+        "add_pregunta",
+        "api",
+        "pregunta"
+      ],
+      [
+        "change_pregunta",
+        "api",
+        "pregunta"
+      ],
+      [
+        "delete_pregunta",
+        "api",
+        "pregunta"
+      ],
+      [
+        "view_pregunta",
+        "api",
+        "pregunta"
+      ],
+      [
+        "add_respuestausuario",
+        "api",
+        "respuestausuario"
+      ],
+      [
+        "change_respuestausuario",
+        "api",
+        "respuestausuario"
+      ],
+      [
+        "delete_respuestausuario",
+        "api",
+        "respuestausuario"
+      ],
+      [
+        "view_respuestausuario",
+        "api",
+        "respuestausuario"
+      ],
+      [
+        "add_solicitudprofesor",
+        "api",
+        "solicitudprofesor"
+      ],
+      [
+        "change_solicitudprofesor",
+        "api",
+        "solicitudprofesor"
+      ],
+      [
+        "delete_solicitudprofesor",
+        "api",
+        "solicitudprofesor"
+      ],
+      [
+        "view_solicitudprofesor",
+        "api",
+        "solicitudprofesor"
+      ],
+      [
+        "add_usuario",
+        "api",
+        "usuario"
+      ],
+      [
+        "change_usuario",
+        "api",
+        "usuario"
+      ],
+      [
+        "delete_usuario",
+        "api",
+        "usuario"
+      ],
+      [
+        "view_usuario",
+        "api",
+        "usuario"
+      ],
+      [
+        "add_group",
+        "auth",
+        "group"
+      ],
+      [
+        "change_group",
+        "auth",
+        "group"
+      ],
+      [
+        "delete_group",
+        "auth",
+        "group"
+      ],
+      [
+        "view_group",
+        "auth",
+        "group"
+      ],
+      [
+        "add_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "change_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "delete_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "view_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "add_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "change_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "delete_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "view_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "add_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "change_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "delete_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "view_session",
+        "sessions",
+        "session"
       ]
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante2",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 2",
-      "email": "estudiante2@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-13T01:21:21.304Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-13T01:21:21.513Z",
-      "fecha_modificacion": "2026-10-13T01:21:21.513Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante3",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 3",
-      "email": "estudiante3@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-13T01:24:41.702Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-13T01:24:41.903Z",
-      "fecha_modificacion": "2026-10-13T01:24:41.903Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "profesor4",
-      "first_name": "Usuario",
-      "last_name": "Profesor 4",
-      "email": "profesor4@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-14T01:37:55Z",
-      "rol": "profesor",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-14T01:37:56.061Z",
-      "fecha_modificacion": "2026-10-21T03:00:27.453Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante5",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 5",
-      "email": "estudiante5@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-15T09:09:01Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-15T09:09:02.016Z",
-      "fecha_modificacion": "2026-10-15T09:09:36.637Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "administrador6",
-      "first_name": "Usuario",
-      "last_name": "Administrador 6",
-      "email": "administrador6@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-21T00:48:52.145Z",
-      "rol": "administrador",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-21T00:48:52.342Z",
-      "fecha_modificacion": "2026-10-21T00:48:52.342Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante7",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 7",
-      "email": "estudiante7@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-21T03:04:14.342Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-21T03:04:14.524Z",
-      "fecha_modificacion": "2026-10-21T03:04:14.524Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante8",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 8",
-      "email": "estudiante8@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-21T03:29:18.583Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-21T03:29:18.770Z",
-      "fecha_modificacion": "2026-10-21T03:29:18.770Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante9",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 9",
-      "email": "estudiante9@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-21T06:34:34.008Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-21T06:34:34.198Z",
-      "fecha_modificacion": "2026-10-21T06:34:34.198Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante10",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 10",
-      "email": "estudiante10@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-21T07:02:14.701Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-21T07:02:14.885Z",
-      "fecha_modificacion": "2026-10-21T07:02:14.885Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante11",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 11",
-      "email": "estudiante11@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-10-26T05:12:11.262Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-10-26T05:12:11.444Z",
-      "fecha_modificacion": "2026-10-26T05:12:11.444Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": true,
-      "username": "estudiante12",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 12",
-      "email": "estudiante12@testace.com",
-      "is_staff": true,
-      "is_active": true,
-      "date_joined": "2026-12-01T19:55:57.510Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-12-01T19:55:57.700Z",
-      "fecha_modificacion": "2026-12-01T19:55:57.700Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante13",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 13",
-      "email": "estudiante13@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-12-01T20:42:27.051Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-12-01T20:42:27.273Z",
-      "fecha_modificacion": "2026-12-01T20:42:27.273Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.usuario",
-    "fields": {
-      "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
-      "last_login": null,
-      "is_superuser": false,
-      "username": "estudiante14",
-      "first_name": "Usuario",
-      "last_name": "Estudiante 14",
-      "email": "estudiante14@testace.com",
-      "is_staff": false,
-      "is_active": true,
-      "date_joined": "2026-12-01T20:59:26.605Z",
-      "rol": "estudiante",
-      "imagen_usuario": null,
-      "fecha_creacion": "2026-12-01T20:59:26.794Z",
-      "fecha_modificacion": "2026-12-01T21:02:35.238Z",
-      "groups": [],
-      "user_permissions": []
-    }
-  },
-  {
-    "model": "api.categoria",
-    "pk": 3,
-    "fields": {
-      "nombre": "Matemática",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.categoria",
-    "pk": 4,
-    "fields": {
-      "nombre": "Lengua",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.categoria",
-    "pk": 5,
-    "fields": {
-      "nombre": "Geografía",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.categoria",
-    "pk": 6,
-    "fields": {
-      "nombre": "Biología",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.categoria",
-    "pk": 7,
-    "fields": {
-      "nombre": "Ciencias sociales",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.categoria",
-    "pk": 8,
-    "fields": {
-      "nombre": "Física",
-      "descripcion": "CAMPO OPCIONAL"
-    }
-  },
-  {
-    "model": "api.nivel",
-    "pk": 2,
-    "fields": {
-      "nombre": "Bajo",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.nivel",
-    "pk": 3,
-    "fields": {
-      "nombre": "Alto",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.nivel",
-    "pk": 4,
-    "fields": {
-      "nombre": "Medio",
-      "descripcion": ""
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 12,
-    "fields": {
-      "usuario": [
-        "estudiante3"
-      ],
-      "titulo": "Examen Lengua",
-      "slug": "examen-lengua",
-      "descripcion": "Este es un examen de prueba de Lengua",
-      "categoria": 4,
-      "nivel": 3,
-      "tiempo_limite": 29,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-14T23:00:44.283Z",
-      "fecha_modificacion": "2026-10-14T23:00:44.283Z"
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 13,
-    "fields": {
-      "usuario": [
-        "profesor4"
-      ],
-      "titulo": "Sin categoría ni nivel",
-      "slug": "sin-categoria-y-nivel",
-      "descripcion": "Es un examen de prueba sin categoría ni nivel",
-      "categoria": null,
-      "nivel": null,
-      "tiempo_limite": 30,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-14T23:08:04.309Z",
-      "fecha_modificacion": "2026-10-14T23:08:34.146Z"
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 14,
-    "fields": {
-      "usuario": [
-        "estudiante3"
-      ],
-      "titulo": "Examen con foto",
-      "slug": "examen-con-foto",
-      "descripcion": "Prueba de examen con foto",
-      "categoria": 6,
-      "nivel": 2,
-      "tiempo_limite": 30,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-14T23:18:26.078Z",
-      "fecha_modificacion": "2026-10-14T23:18:26.078Z"
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 18,
-    "fields": {
-      "usuario": [
-        "profesor4"
-      ],
-      "titulo": "Prueba",
-      "slug": "prueba",
-      "descripcion": "Prueba",
-      "categoria": null,
-      "nivel": null,
-      "tiempo_limite": 30,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-16T11:53:32.961Z",
-      "fecha_modificacion": "2026-10-16T11:53:32.961Z"
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 20,
-    "fields": {
-      "usuario": [
-        "profesor4"
-      ],
-      "titulo": "Asignar categoría/nivel",
-      "slug": "asignar-categorianivel",
-      "descripcion": "Asignar categoría/nivel",
-      "categoria": 4,
-      "nivel": 3,
-      "tiempo_limite": 30,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-21T02:37:33.798Z",
-      "fecha_modificacion": "2026-10-21T02:44:27.595Z"
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 21,
-    "fields": {
-      "usuario": [
-        "profesor4"
-      ],
-      "titulo": "Jgggj",
-      "slug": "jgggj",
-      "descripcion": "Bbhjh",
-      "categoria": null,
-      "nivel": null,
-      "tiempo_limite": 30,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-21T03:01:12.628Z",
-      "fecha_modificacion": "2026-10-21T03:01:12.628Z"
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 22,
-    "fields": {
-      "usuario": [
-        "estudiante9"
-      ],
-      "titulo": "Hjjbb",
-      "slug": "hjjbb",
-      "descripcion": "Bkjjb",
-      "categoria": null,
-      "nivel": null,
-      "tiempo_limite": 30,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-21T06:35:18.740Z",
-      "fecha_modificacion": "2026-10-21T06:35:18.740Z"
-    }
-  },
-  {
-    "model": "api.examen",
-    "pk": 23,
-    "fields": {
-      "usuario": [
-        "administrador1"
-      ],
-      "titulo": "Lengua",
-      "slug": "lengua",
-      "descripcion": "Lengua",
-      "categoria": null,
-      "nivel": null,
-      "tiempo_limite": 30,
-      "imagen_examen": null,
-      "fecha_creacion": "2026-10-21T07:02:45.455Z",
-      "fecha_modificacion": "2026-10-21T07:02:45.455Z"
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 14,
-    "fields": {
-      "examen": 12,
-      "enunciado": "Hola es?",
-      "tipo": "verdadero_falso",
-      "permitir_varias_respuestas": false,
-      "puntos": "5.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 15,
-    "fields": {
-      "examen": 12,
-      "enunciado": "Luca es?",
-      "tipo": "verdadero_falso",
-      "permitir_varias_respuestas": false,
-      "puntos": "5.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 16,
-    "fields": {
-      "examen": 13,
-      "enunciado": "Prueba?",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "5.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 17,
-    "fields": {
-      "examen": 13,
-      "enunciado": "Prueba 2?",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "5.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 18,
-    "fields": {
-      "examen": 14,
-      "enunciado": "Correcta",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "5.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 19,
-    "fields": {
-      "examen": 14,
-      "enunciado": "Correcta 2",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "5.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 22,
-    "fields": {
-      "examen": 21,
-      "enunciado": "Jhh",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "1.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 23,
-    "fields": {
-      "examen": 21,
-      "enunciado": "Hoff",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "1.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 24,
-    "fields": {
-      "examen": 22,
-      "enunciado": "Jkhb",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "1.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 25,
-    "fields": {
-      "examen": 22,
-      "enunciado": "Si",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "1.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.pregunta",
-    "pk": 26,
-    "fields": {
-      "examen": 23,
-      "enunciado": "Hola",
-      "tipo": "opcion_multiple",
-      "permitir_varias_respuestas": false,
-      "puntos": "1.00",
-      "imagen_pregunta": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 26,
-    "fields": {
-      "pregunta": 14,
-      "texto_opcion": "Palabra",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 27,
-    "fields": {
-      "pregunta": 14,
-      "texto_opcion": "Número",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 28,
-    "fields": {
-      "pregunta": 15,
-      "texto_opcion": "Nombre",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 29,
-    "fields": {
-      "pregunta": 15,
-      "texto_opcion": "Número",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 30,
-    "fields": {
-      "pregunta": 16,
-      "texto_opcion": "Si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 31,
-    "fields": {
-      "pregunta": 16,
-      "texto_opcion": "No",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 32,
-    "fields": {
-      "pregunta": 17,
-      "texto_opcion": "Si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 33,
-    "fields": {
-      "pregunta": 17,
-      "texto_opcion": "No",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 34,
-    "fields": {
-      "pregunta": 18,
-      "texto_opcion": "Si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 35,
-    "fields": {
-      "pregunta": 18,
-      "texto_opcion": "No",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 36,
-    "fields": {
-      "pregunta": 19,
-      "texto_opcion": "Si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 37,
-    "fields": {
-      "pregunta": 19,
-      "texto_opcion": "No",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 42,
-    "fields": {
-      "pregunta": 22,
-      "texto_opcion": "si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 43,
-    "fields": {
-      "pregunta": 22,
-      "texto_opcion": "no",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 44,
-    "fields": {
-      "pregunta": 23,
-      "texto_opcion": "no",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 45,
-    "fields": {
-      "pregunta": 23,
-      "texto_opcion": "si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 46,
-    "fields": {
-      "pregunta": 24,
-      "texto_opcion": "hhvbb",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 47,
-    "fields": {
-      "pregunta": 24,
-      "texto_opcion": "jjj",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 48,
-    "fields": {
-      "pregunta": 24,
-      "texto_opcion": "hjj",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 49,
-    "fields": {
-      "pregunta": 25,
-      "texto_opcion": "si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 50,
-    "fields": {
-      "pregunta": 25,
-      "texto_opcion": "no",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 51,
-    "fields": {
-      "pregunta": 26,
-      "texto_opcion": "si",
-      "es_correcta": true,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.opcion",
-    "pk": 52,
-    "fields": {
-      "pregunta": 26,
-      "texto_opcion": "no",
-      "es_correcta": false,
-      "imagen_opcion": null
-    }
-  },
-  {
-    "model": "api.intentoexamen",
-    "pk": 14,
-    "fields": {
-      "examen": 21,
-      "usuario": [
-        "profesor4"
-      ],
-      "fecha_inicio": "2026-10-21T03:01:54.436Z",
-      "fecha_fin": "2026-10-21T03:02:04Z",
-      "resultado": "2.00"
-    }
-  },
-  {
-    "model": "api.intentoexamen",
-    "pk": 15,
-    "fields": {
-      "examen": 22,
-      "usuario": [
-        "estudiante9"
-      ],
-      "fecha_inicio": "2026-10-21T06:35:59.103Z",
-      "fecha_fin": "2026-10-21T06:36:02Z",
-      "resultado": "2.00"
-    }
-  },
-  {
-    "model": "api.intentoexamen",
-    "pk": 16,
-    "fields": {
-      "examen": 23,
-      "usuario": [
-        "administrador1"
-      ],
-      "fecha_inicio": "2026-10-21T07:03:26.809Z",
-      "fecha_fin": "2026-10-21T07:03:27Z",
-      "resultado": "1.00"
-    }
-  },
-  {
-    "model": "api.intentoexamen",
-    "pk": 18,
-    "fields": {
-      "examen": 12,
-      "usuario": [
-        "administrador1"
-      ],
-      "fecha_inicio": "2026-10-26T04:49:11.460Z",
-      "fecha_fin": null,
-      "resultado": null
-    }
-  },
-  {
-    "model": "api.respuestausuario",
-    "pk": 11,
-    "fields": {
-      "intento": 14,
-      "pregunta": 22,
-      "opcion_seleccionada": 42,
-      "respuesta_texto": null
-    }
-  },
-  {
-    "model": "api.respuestausuario",
-    "pk": 12,
-    "fields": {
-      "intento": 14,
-      "pregunta": 23,
-      "opcion_seleccionada": 45,
-      "respuesta_texto": null
-    }
-  },
-  {
-    "model": "api.respuestausuario",
-    "pk": 13,
-    "fields": {
-      "intento": 15,
-      "pregunta": 24,
-      "opcion_seleccionada": 46,
-      "respuesta_texto": null
-    }
-  },
-  {
-    "model": "api.respuestausuario",
-    "pk": 14,
-    "fields": {
-      "intento": 15,
-      "pregunta": 25,
-      "opcion_seleccionada": 49,
-      "respuesta_texto": null
-    }
-  },
-  {
-    "model": "api.respuestausuario",
-    "pk": 15,
-    "fields": {
-      "intento": 16,
-      "pregunta": 26,
-      "opcion_seleccionada": 51,
-      "respuesta_texto": null
-    }
+    ]
   }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "estudiante2",
+    "first_name": "Usuario",
+    "last_name": "Estudiante 2",
+    "email": "estudiante2@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-13T01:21:21.304Z",
+    "rol": "estudiante",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-13T01:21:21.513Z",
+    "fecha_modificacion": "2026-10-13T01:21:21.513Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "estudiante3",
+    "first_name": "Usuario",
+    "last_name": "Estudiante 3",
+    "email": "estudiante3@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-13T01:24:41.702Z",
+    "rol": "estudiante",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-13T01:24:41.903Z",
+    "fecha_modificacion": "2026-10-13T01:24:41.903Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "profesor4",
+    "first_name": "Usuario",
+    "last_name": "Profesor 4",
+    "email": "profesor4@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-14T01:37:55Z",
+    "rol": "profesor",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-14T01:37:56.061Z",
+    "fecha_modificacion": "2026-10-21T03:00:27.453Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "estudiante5",
+    "first_name": "Usuario",
+    "last_name": "Estudiante 5",
+    "email": "estudiante5@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-15T09:09:01Z",
+    "rol": "estudiante",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-15T09:09:02.016Z",
+    "fecha_modificacion": "2026-10-15T09:09:36.637Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "administrador6",
+    "first_name": "Usuario",
+    "last_name": "Administrador 6",
+    "email": "administrador6@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-21T00:48:52.145Z",
+    "rol": "administrador",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-21T00:48:52.342Z",
+    "fecha_modificacion": "2026-10-21T00:48:52.342Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "estudiante7",
+    "first_name": "Usuario",
+    "last_name": "Estudiante 7",
+    "email": "estudiante7@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-21T03:04:14.342Z",
+    "rol": "estudiante",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-21T03:04:14.524Z",
+    "fecha_modificacion": "2026-10-21T03:04:14.524Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "estudiante8",
+    "first_name": "Usuario",
+    "last_name": "Estudiante 8",
+    "email": "estudiante8@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-21T03:29:18.583Z",
+    "rol": "estudiante",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-21T03:29:18.770Z",
+    "fecha_modificacion": "2026-10-21T03:29:18.770Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.usuario",
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wtorfxkq0aN8YB5CrtxvP3$dsrpsLbZoe4kVuT9qQID0+rYpRl2MiVrSyy8ncw89us=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "estudiante9",
+    "first_name": "Usuario",
+    "last_name": "Estudiante 9",
+    "email": "estudiante9@testace.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-21T06:34:34.008Z",
+    "rol": "estudiante",
+    "imagen_usuario": "",
+    "fecha_creacion": "2026-10-21T06:34:34.198Z",
+    "fecha_modificacion": "2026-10-21T06:34:34.198Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "api.categoria",
+  "pk": 3,
+  "fields": {
+    "nombre": "Matemática",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.categoria",
+  "pk": 4,
+  "fields": {
+    "nombre": "Lengua",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.categoria",
+  "pk": 5,
+  "fields": {
+    "nombre": "Geografía",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.categoria",
+  "pk": 6,
+  "fields": {
+    "nombre": "Biología",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.categoria",
+  "pk": 7,
+  "fields": {
+    "nombre": "Ciencias sociales",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.categoria",
+  "pk": 8,
+  "fields": {
+    "nombre": "Física",
+    "descripcion": "CAMPO OPCIONAL"
+  }
+},
+{
+  "model": "api.nivel",
+  "pk": 2,
+  "fields": {
+    "nombre": "Bajo",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.nivel",
+  "pk": 3,
+  "fields": {
+    "nombre": "Alto",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.nivel",
+  "pk": 4,
+  "fields": {
+    "nombre": "Medio",
+    "descripcion": ""
+  }
+},
+{
+  "model": "api.examen",
+  "pk": 12,
+  "fields": {
+    "usuario": [
+      "estudiante3"
+    ],
+    "titulo": "Examen Lengua",
+    "slug": "examen-lengua",
+    "descripcion": "Este es un examen de prueba de Lengua",
+    "categoria": 4,
+    "nivel": 3,
+    "tiempo_limite": 29,
+    "imagen_examen": "",
+    "fecha_creacion": "2026-10-14T23:00:44.283Z",
+    "fecha_modificacion": "2026-10-14T23:00:44.283Z"
+  }
+},
+{
+  "model": "api.examen",
+  "pk": 13,
+  "fields": {
+    "usuario": [
+      "profesor4"
+    ],
+    "titulo": "Sin categoría ni nivel",
+    "slug": "sin-categoria-y-nivel",
+    "descripcion": "Es un examen de prueba sin categoría ni nivel",
+    "categoria": null,
+    "nivel": null,
+    "tiempo_limite": 30,
+    "imagen_examen": "",
+    "fecha_creacion": "2026-10-14T23:08:04.309Z",
+    "fecha_modificacion": "2026-10-14T23:08:34.146Z"
+  }
+},
+{
+  "model": "api.examen",
+  "pk": 14,
+  "fields": {
+    "usuario": [
+      "estudiante3"
+    ],
+    "titulo": "Examen con foto",
+    "slug": "examen-con-foto",
+    "descripcion": "Prueba de examen con foto",
+    "categoria": 6,
+    "nivel": 2,
+    "tiempo_limite": 30,
+    "imagen_examen": "",
+    "fecha_creacion": "2026-10-14T23:18:26.078Z",
+    "fecha_modificacion": "2026-10-14T23:18:26.078Z"
+  }
+},
+{
+  "model": "api.examen",
+  "pk": 20,
+  "fields": {
+    "usuario": [
+      "profesor4"
+    ],
+    "titulo": "Asignar categoría/nivel",
+    "slug": "asignar-categorianivel",
+    "descripcion": "Asignar categoría/nivel",
+    "categoria": 7,
+    "nivel": 3,
+    "tiempo_limite": 30,
+    "imagen_examen": "",
+    "fecha_creacion": "2026-10-21T02:37:33.798Z",
+    "fecha_modificacion": "2026-12-12T06:24:05.383Z"
+  }
+},
+{
+  "model": "api.examen",
+  "pk": 23,
+  "fields": {
+    "usuario": [
+      "administrador1"
+    ],
+    "titulo": "Lengua",
+    "slug": "lengua",
+    "descripcion": "Lengua",
+    "categoria": 4,
+    "nivel": 3,
+    "tiempo_limite": 30,
+    "imagen_examen": "",
+    "fecha_creacion": "2026-10-21T07:02:45.455Z",
+    "fecha_modificacion": "2026-12-12T06:18:46.915Z"
+  }
+},
+{
+  "model": "api.pregunta",
+  "pk": 14,
+  "fields": {
+    "examen": 12,
+    "enunciado": "Hola es?",
+    "tipo": "verdadero_falso",
+    "permitir_varias_respuestas": false,
+    "puntos": "5.00",
+    "imagen_pregunta": ""
+  }
+},
+{
+  "model": "api.pregunta",
+  "pk": 15,
+  "fields": {
+    "examen": 12,
+    "enunciado": "Luca es?",
+    "tipo": "verdadero_falso",
+    "permitir_varias_respuestas": false,
+    "puntos": "5.00",
+    "imagen_pregunta": ""
+  }
+},
+{
+  "model": "api.pregunta",
+  "pk": 16,
+  "fields": {
+    "examen": 13,
+    "enunciado": "Prueba?",
+    "tipo": "opcion_multiple",
+    "permitir_varias_respuestas": false,
+    "puntos": "5.00",
+    "imagen_pregunta": ""
+  }
+},
+{
+  "model": "api.pregunta",
+  "pk": 17,
+  "fields": {
+    "examen": 13,
+    "enunciado": "Prueba 2?",
+    "tipo": "opcion_multiple",
+    "permitir_varias_respuestas": false,
+    "puntos": "5.00",
+    "imagen_pregunta": ""
+  }
+},
+{
+  "model": "api.pregunta",
+  "pk": 18,
+  "fields": {
+    "examen": 14,
+    "enunciado": "Correcta",
+    "tipo": "opcion_multiple",
+    "permitir_varias_respuestas": false,
+    "puntos": "5.00",
+    "imagen_pregunta": ""
+  }
+},
+{
+  "model": "api.pregunta",
+  "pk": 19,
+  "fields": {
+    "examen": 14,
+    "enunciado": "Correcta 2",
+    "tipo": "opcion_multiple",
+    "permitir_varias_respuestas": false,
+    "puntos": "5.00",
+    "imagen_pregunta": ""
+  }
+},
+{
+  "model": "api.pregunta",
+  "pk": 26,
+  "fields": {
+    "examen": 23,
+    "enunciado": "Hola",
+    "tipo": "opcion_multiple",
+    "permitir_varias_respuestas": false,
+    "puntos": "1.00",
+    "imagen_pregunta": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 26,
+  "fields": {
+    "pregunta": 14,
+    "texto_opcion": "Palabra",
+    "es_correcta": true,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 27,
+  "fields": {
+    "pregunta": 14,
+    "texto_opcion": "Número",
+    "es_correcta": false,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 28,
+  "fields": {
+    "pregunta": 15,
+    "texto_opcion": "Nombre",
+    "es_correcta": true,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 29,
+  "fields": {
+    "pregunta": 15,
+    "texto_opcion": "Número",
+    "es_correcta": false,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 30,
+  "fields": {
+    "pregunta": 16,
+    "texto_opcion": "Si",
+    "es_correcta": true,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 31,
+  "fields": {
+    "pregunta": 16,
+    "texto_opcion": "No",
+    "es_correcta": false,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 32,
+  "fields": {
+    "pregunta": 17,
+    "texto_opcion": "Si",
+    "es_correcta": true,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 33,
+  "fields": {
+    "pregunta": 17,
+    "texto_opcion": "No",
+    "es_correcta": false,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 34,
+  "fields": {
+    "pregunta": 18,
+    "texto_opcion": "Si",
+    "es_correcta": true,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 35,
+  "fields": {
+    "pregunta": 18,
+    "texto_opcion": "No",
+    "es_correcta": false,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 36,
+  "fields": {
+    "pregunta": 19,
+    "texto_opcion": "Si",
+    "es_correcta": true,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 37,
+  "fields": {
+    "pregunta": 19,
+    "texto_opcion": "No",
+    "es_correcta": false,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 51,
+  "fields": {
+    "pregunta": 26,
+    "texto_opcion": "si",
+    "es_correcta": true,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.opcion",
+  "pk": 52,
+  "fields": {
+    "pregunta": 26,
+    "texto_opcion": "no",
+    "es_correcta": false,
+    "imagen_opcion": ""
+  }
+},
+{
+  "model": "api.intentoexamen",
+  "pk": 16,
+  "fields": {
+    "examen": 23,
+    "usuario": [
+      "administrador1"
+    ],
+    "fecha_inicio": "2026-10-21T07:03:26.809Z",
+    "fecha_fin": "2026-10-21T07:03:27Z",
+    "resultado": "1.00"
+  }
+},
+{
+  "model": "api.intentoexamen",
+  "pk": 18,
+  "fields": {
+    "examen": 12,
+    "usuario": [
+      "administrador1"
+    ],
+    "fecha_inicio": "2026-10-26T04:49:11.460Z",
+    "fecha_fin": null,
+    "resultado": null
+  }
+},
+{
+  "model": "api.respuestausuario",
+  "pk": 15,
+  "fields": {
+    "intento": 16,
+    "pregunta": 26,
+    "opcion_seleccionada": 51,
+    "respuesta_texto": null
+  }
+}
 ]
