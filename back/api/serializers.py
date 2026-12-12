@@ -2,6 +2,10 @@ from rest_framework import serializers
 from django.contrib.auth.password_validation import validate_password
 from .models import Categoria, Examen, Nivel, Pregunta, Opcion, IntentoExamen, RespuestaUsuario, Usuario, SolicitudProfesor
 from django.utils import timezone
+import logging
+from .auditoria import registrar
+
+
 class ExamenSerializer(serializers.ModelSerializer):
     usuario_nombre = serializers.CharField(source='usuario.__str__', read_only=True)
     categoria_nombre = serializers.CharField(
@@ -73,6 +77,11 @@ class UsuarioSerializer(serializers.ModelSerializer):
                 if campo in attrs and (
                     self.instance is None or attrs[campo] != getattr(self.instance, campo)
                 ):
+                    # Un usuario sin permisos intentó cambiar su rol o estado.
+                    registrar(self.context['request'], "intento_cambio_privilegios",
+                              "denegado", recurso="usuario",
+                              recurso_id=getattr(self.instance, 'pk', '-'),
+                              nivel=logging.WARNING, campo=campo)
                     raise serializers.ValidationError(
                         {campo: "No tenés permiso para modificar este campo."}
                     )

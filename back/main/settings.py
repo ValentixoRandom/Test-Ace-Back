@@ -29,7 +29,7 @@ SECRET_KEY = os.getenv("MY_SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['pvsl1.pythonanywhere.com']
+ALLOWED_HOSTS = ['*']
 
 INTERNAL_IPS = [
     '127.0.0.1',
@@ -166,6 +166,8 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
+    # Deja constancia de los accesos denegados (401/403) en todos los endpoints.
+    'EXCEPTION_HANDLER': 'api.exception_handler.manejador_excepciones',
 }
 
 from datetime import timedelta
@@ -174,6 +176,10 @@ SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(hours=4),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
 }
+
+# Carpeta de logs (se crea sola; está en .gitignore).
+LOG_DIR = BASE_DIR / "logs"
+LOG_DIR.mkdir(exist_ok=True)
 
 LOGGING = {
     "version": 1,
@@ -189,10 +195,19 @@ LOGGING = {
             "class": "logging.StreamHandler",
             "formatter": "security",
         },
+        # Archivo de auditoría: rota al llegar a 1 MB y conserva 5 anteriores.
+        "archivo_seguridad": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": LOG_DIR / "seguridad.log",
+            "maxBytes": 1_000_000,
+            "backupCount": 5,
+            "encoding": "utf-8",
+            "formatter": "security",
+        },
     },
     "loggers": {
         "api": {
-            "handlers": ["console"],
+            "handlers": ["console", "archivo_seguridad"],
             "level": "INFO",
             "propagate": False,
         },
